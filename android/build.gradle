@@ -1,0 +1,35 @@
+// Este bloco configura os repositórios para todos os projetos/módulos.
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+// Define o diretório de build para todos os subprojetos.
+rootProject.buildDir = "../build"
+subprojects {
+    project.buildDir = "${rootProject.buildDir}/${project.name}"
+}
+subprojects {
+    project.evaluationDependsOn(":app")
+}
+
+// Tarefa para limpar o diretório de build usando a sintaxe moderna.
+tasks.register("clean", Delete) {
+    delete rootProject.layout.buildDirectory
+}
+
+// Este bloco configura o Gradle para o script de build em si.
+buildscript {
+    ext.kotlin_version = '2.0.0'
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.google.gms:google-services:4.4.3'
+        classpath 'com.android.tools.build:gradle:8.3.2'
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+    }
+}
